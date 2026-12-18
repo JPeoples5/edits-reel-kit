@@ -1,0 +1,13 @@
+{
+  "name": "edits-reel-kit",
+  "owner": {
+    "name": "Jeremiah Peoples"
+  },
+  "plugins": [
+    {
+      "name": "reel-kit",
+      "source": "./",
+      "description": "Edit short-form Reels inside Instagram Edits for Mac with Claude Code: property tours, talk-to-camera videos and montages."
+    }
+  ]
+}

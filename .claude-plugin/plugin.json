@@ -1,0 +1,24 @@
+{
+  "name": "reel-kit",
+  "description": "Edit short-form Reels inside Instagram Edits for Mac with Claude Code. Property tours, talk-to-camera videos and montages: cleans up the cuts, places B-roll, adds titles and captions, and exports.",
+  "author": {
+    "name": "Jeremiah Peoples"
+  },
+  "userConfig": {
+    "edits_token": {
+      "type": "string",
+      "title": "Edits access token",
+      "description": "In Edits on your Mac, click your profile picture (top right), then Automation, turn on Enable automation server, and copy the access token shown there. Treat it like a password.",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "edits": {
+      "type": "http",
+      "url": "http://127.0.0.1:19501/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.edits_token}"
+      }
+    }
+  }
+}
