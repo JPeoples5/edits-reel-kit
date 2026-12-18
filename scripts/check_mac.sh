@@ -93,7 +93,7 @@ model="$(ls "$REELS_HOME"/.tools/models/ggml-*.bin 2>/dev/null | head -1)"
 if [ -n "$model" ]; then
   ok "Transcription model" "$model"
 else
-  fix "Transcription model" "no speech model downloaded" "run scripts/install_tools.sh (it downloads a small English model, about 150 MB)"
+  fix "Transcription model" "no speech model downloaded" "run scripts/install_tools.sh (it downloads an English speech model, about 470 MB)"
 fi
 
 # 9. Working folder

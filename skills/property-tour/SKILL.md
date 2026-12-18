@@ -1,7 +1,7 @@
 ---
 name: property-tour
-description: Edit a home or property video in Instagram Edits: B-roll of the home with her talking over it (voiceover, on-camera takes, or narration recorded while walking through). Cleans up the talking, places the shots room by room, adds a title and captions, exports an MP4 and leaves an editable Edits project.
-when_to_use: Use for listing videos, home tours, open-house teasers or any B-roll of a property with her voice. She may say "edit my tour", "make a reel of this house", "property tour", or add "quality" for the slower, more careful version.
+description: "Edit a home or property video in Instagram Edits: B-roll of the home with her talking over it (voiceover, on-camera takes, or narration recorded while walking through). Cleans up the talking, places the shots room by room, adds a title and captions, exports an MP4 and leaves an editable Edits project."
+when_to_use: "Use for listing videos, home tours, open-house teasers or any B-roll of a property with her voice. She may say \"edit my tour\", \"make a reel of this house\", \"property tour\", or add \"quality\" for the slower, more careful version."
 argument-hint: "[project folder] [quality]"
 model: sonnet
 effort: medium

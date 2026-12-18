@@ -1,6 +1,6 @@
 ---
 name: picker
-description: Quality mode only. Writes the cut plan (work/cut-plan.json) from the prep outputs for a property tour, talking video or montage: best take per line, hidden restarts removed, B-roll matched to each line. Opus, high effort.
+description: "Quality mode only. Writes the cut plan (work/cut-plan.json) from the prep outputs for a property tour, talking video or montage: best take per line, hidden restarts removed, B-roll matched to each line. Opus, high effort."
 model: opus
 effort: high
 tools: Read, Bash, Glob, Write

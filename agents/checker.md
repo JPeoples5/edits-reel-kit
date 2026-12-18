@@ -1,6 +1,6 @@
 ---
 name: checker
-description: Fresh-eyes check of an exported Reel. Runs the export check script, reads its report and one contact sheet, and returns PASS or FIX with at most 5 findings, each with a timestamp and a no-reshoot fix. Use after every edit export.
+description: "Fresh-eyes check of an exported Reel. Runs the export check script, reads its report and one contact sheet, and returns PASS or FIX with at most 5 findings, each with a timestamp and a no-reshoot fix. Use after every edit export."
 model: haiku
 effort: high
 tools: Read, Bash, Glob

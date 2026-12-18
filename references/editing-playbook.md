@@ -11,7 +11,7 @@ Read this once at the start of an edit run. It is shared by every edit skill. He
 - Plain words in everything she reads. Explain a term once ("B-roll means the cutaway shots of the home"). Short sentences. No jargon dumps.
 - Do not copy wording, music or footage from her sample videos. Samples are for style only.
 - Never show or say anything on her private list (profile/creator-profile.md, "never show"). If a clip shows one, leave that clip or range out and tell her.
-- Music cannot be added by Claude (Edits could not download the track in testing). Always remind her: Audio, Royalty free, plus button.
+- Edits may not be able to download a music track for Claude (reported by a public walkthrough, not checked here), so music is a by-hand step. Always remind her: Audio, Royalty free, plus button.
 
 ## 2. The Edits tool map
 

@@ -1,7 +1,7 @@
 ---
 name: help
-description: One-screen guide to Reel Kit: what each command does, where files live, Light versus Quality, how to add music by hand, how to update the plugin, and how to turn the Edits automation off.
-when_to_use: Use when she asks what the kit can do, how to use it, what a command is, where her files are, or how to update or turn things off.
+description: "One-screen guide to Reel Kit: what each command does, where files live, Light versus Quality, how to add music by hand, how to update the plugin, and how to turn the Edits automation off."
+when_to_use: "Use when she asks what the kit can do, how to use it, what a command is, where her files are, or how to update or turn things off."
 model: sonnet
 effort: low
 allowed-tools: Read Glob

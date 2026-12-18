@@ -4,6 +4,7 @@
   "author": {
     "name": "Jeremiah Peoples"
   },
+  "license": "MIT",
   "userConfig": {
     "edits_token": {
       "type": "string",

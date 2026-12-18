@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Quality mode only. Fresh-eyes editorial review of an exported Reel: pacing, hook, bad takes, B-roll fit and caption readability. Returns SHIP or FIX with a short list of fixes. Opus, high effort.
+description: "Quality mode only. Fresh-eyes editorial review of an exported Reel: pacing, hook, bad takes, B-roll fit and caption readability. Returns SHIP or FIX with a short list of fixes. Opus, high effort."
 model: opus
 effort: high
 tools: Read, Bash, Glob

@@ -1,7 +1,7 @@
 ---
 name: revise
-description: Make small changes to the last edit, like cut the second line, swap the kitchen shot, make the captions bigger or shorten the ending. Duplicates the project as a new version when Edits can, changes only what was asked, batches several notes into one pass, and re-checks only the changed spots.
-when_to_use: Use after an edit when she gives notes: cut that, swap this shot, change the title, move captions, fix a word, make it shorter. Not for a brand new video; use property-tour, talking-video or montage for that.
+description: "Make small changes to the last edit, like cut the second line, swap the kitchen shot, make the captions bigger or shorten the ending. Duplicates the project as a new version when Edits can, changes only what was asked, batches several notes into one pass, and re-checks only the changed spots."
+when_to_use: "Use after an edit when she gives notes: cut that, swap this shot, change the title, move captions, fix a word, make it shorter. Not for a brand new video; use property-tour, talking-video or montage for that."
 argument-hint: "[her notes] [quality]"
 model: sonnet
 effort: medium
@@ -12,7 +12,7 @@ Scripts folder (use this expanded path in every Bash call): `${CLAUDE_PLUGIN_ROO
 Read the playbook once first: `${CLAUDE_PLUGIN_ROOT}/references/editing-playbook.md`. Then her tool map `~/Movies/Reels/profile/edits-tools.md` (if missing, run setup step 4 discovery first) and, for style questions, `style-profile.md`.
 If an Edits tool errors twice, stop and tell her plainly. Ask before anything that deletes or overwrites. Never touch the original footage and never overwrite an export.
 
-Run weight: Light (Sonnet, medium). Use Quality only if she says so; then run `reel-kit:reviewer` on the new export in addition to the checker (Opus). If Opus is unavailable say so and use Light.
+Run weight: Light (Sonnet, medium). Use Quality only if she says so, and tell her plainly that Quality uses noticeably more of her usage window; then run `reel-kit:reviewer` on the new export in addition to the checker (Opus). If Opus is unavailable say so and use Light.
 
 ## 1. Find what to change
 - The last project: ask if unclear. Its folder is under `~/Movies/Reels/projects/`; read `work/cut-plan.json`, `work/plan-check.json` and the newest file in `exports/`.

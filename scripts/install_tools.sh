@@ -6,12 +6,14 @@
 # If Homebrew is missing it prints the one line to paste and stops (exit 10);
 # run this again afterwards.
 #
-# Usage: install_tools.sh [--dry-run] [--no-model] [--model base.en|small.en] [--help]
+# Usage: install_tools.sh [--dry-run] [--no-model] [--model small.en|base.en] [--help]
 #   --dry-run   show what would happen, change nothing
-#   --no-model  skip the model download (about 150 MB for base.en, 470 MB for small.en)
+#   --no-model  skip the model download
+#   --model     small.en (default, about 470 MB, better on names and street names)
+#               or base.en (the quick option, about 150 MB, less accurate on names)
 # Exit codes: 0 done, 10 Homebrew needed first, 3 not a Mac, 1 a step failed.
 
-DRY=0; NOMODEL=0; MODEL_NAME="base.en"
+DRY=0; NOMODEL=0; MODEL_NAME="small.en"
 while [ $# -gt 0 ]; do
   case "$1" in
     --help|-h) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -66,7 +68,12 @@ if [ "$NOMODEL" -eq 0 ]; then
   if [ -s "$MODEL" ]; then
     say "Speech model already downloaded: $MODEL"
   else
-    say "Downloading the speech model ($MODEL_NAME) to $MODEL"
+    case "$MODEL_NAME" in
+      small.en) SIZE_WORDS="about 470 MB, roughly half a gigabyte" ;;
+      base.en) SIZE_WORDS="about 150 MB" ;;
+      *) SIZE_WORDS="a few hundred MB" ;;
+    esac
+    say "Downloading the speech model ($MODEL_NAME, $SIZE_WORDS) to $MODEL. This can take a few minutes."
     if [ "$DRY" -eq 1 ]; then
       echo "   (dry run) curl -L --fail -o \"$MODEL.part\" $URL"
     else

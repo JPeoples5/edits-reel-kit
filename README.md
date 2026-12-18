@@ -14,10 +14,10 @@ Plus `/reel-kit:setup`, `/reel-kit:captions`, `/reel-kit:revise` and `/reel-kit:
 
 ## Requirements
 
-- A Mac with an Apple silicon chip (M1 or newer) and macOS 15.1 or newer. The Edits phone app has no automation server, and it only works on the same Mac that runs Edits.
+- A Mac with an Apple silicon chip (M1 or newer) and macOS 15.1 or newer. The automation feature is in the Mac app, and it only works on the same Mac that runs Edits.
 - The Instagram **Edits** app for Mac, signed in.
 - [Claude Code](https://claude.com/claude-code) on a Claude Pro (or higher) plan.
-- Homebrew (the standard Mac tool installer). Setup installs ffmpeg and whisper-cpp with it, and downloads a small speech model (about 150 MB). Speech-to-text runs on your Mac; nothing is uploaded.
+- Homebrew (the standard Mac tool installer). Setup installs ffmpeg and whisper-cpp with it, and downloads an English speech model (about 470 MB by default; a quicker 150 MB option exists but is less accurate on names and streets). Speech-to-text runs on your Mac; nothing is uploaded.
 
 ## Install
 
@@ -28,15 +28,20 @@ In Claude Code:
 /plugin install reel-kit@edits-reel-kit
 ```
 
-Claude Code asks for your **Edits access token** during install (see "First run"). If the repository is private, your GitHub account needs access to it and Git must be signed in on your Mac (`gh auth login` is the easy way). Making the repository public removes that step.
+Claude Code asks for your **Edits access token** during install (see "First run"). 
+> **If the repo is private**
+> 1. Ask the owner to give your GitHub account access to the repository (they add you as a collaborator, and you accept the email invite).
+> 2. Sign in to GitHub on your Mac once: install the GitHub tool (`brew install gh`), then run `gh auth login` in Terminal and follow the steps.
+>
+> If the owner makes the repository public, you can skip both steps.
 
 ## First run
 
 1. In Edits, click your profile picture (top right), then **Automation**, and turn on **Enable automation server**. Copy the access token it shows. Treat it like a password: anyone who has it can edit your projects while the server is on.
-2. Paste the token into the prompt Claude Code shows for the plugin. You can open that prompt again with `/plugin`, choose `reel-kit`, then Configure options. Then run `/reload-plugins`.
+2. Paste the token into the prompt Claude Code shows for the plugin. You can open that prompt again with `/plugin`, choose `reel-kit`, then Configure options (the menu wording may differ slightly; look for the plugin's settings or options). Then run `/reload-plugins`.
 3. Type `/reel-kit:setup`. It checks your Mac, installs the helper tools, looks at which Edits tools are available, asks about the videos you make, and learns your style from 2 to 5 finished videos you like.
 
-Alternative to step 2: in Edits, under "Connect an AI client", click copy next to Claude Code, paste that command into Terminal, and restart Claude Code. Reel Kit uses whichever Edits connection works.
+There are two ways to connect Claude to Edits, and you only need one. The token prompt in step 2 is the recommended way. The other way is the copy button in Edits: under "Connect an AI client", click copy next to Claude Code, paste that command into Terminal and press Return, then restart Claude Code. If you did both by accident, that is fine: Reel Kit finds whichever connection works.
 
 ## Light and Quality
 
@@ -77,7 +82,7 @@ Everything stays on your Mac. The Edits connection is local (`127.0.0.1`, not th
 
 ## Known limits
 
-- **Music is always by hand.** In testing, Edits could not download a music track for Claude. Add it yourself: Audio, Royalty free, click a track to preview it, click the plus button.
+- **Music is always by hand.** Edits may not be able to download a music track for Claude (a public walkthrough reported that it could not), so add music by hand. In Edits: Audio, Royalty free, click a track to preview it, click the plus button.
 - **The Edits tool list is undocumented and can change.** Reel Kit looks at the live tools during setup and writes a tool map. It never relies on remembered tool names. If Edits updates and something stops working, run `/reel-kit:setup reconnect`. Where a tool does not exist (for example duplicating a project or exporting), the kit says so and gives you the by-hand step.
 - Real-estate wording checks are light flags only (phrases that describe who should live somewhere or the make-up of a neighborhood). They are not legal advice.
 - Caption styles are matched to the closest style Edits offers. Exact fonts from another creator's video usually cannot be matched.

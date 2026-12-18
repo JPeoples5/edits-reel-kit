@@ -1,11 +1,11 @@
 ---
 name: captions
-description: Add or restyle captions on a project in Instagram Edits, using her style profile or a style she describes. Can also match the captions of a video she likes (it measures the sample, shows what it found, and asks before updating her profile). Checks safe zones, readability, overlap and spelling.
-when_to_use: Use when she says add captions, change the captions, make the captions bigger, restyle captions, or match the captions in this video. Works on the current Edits project or one she names.
+description: "Add or restyle captions on a project in Instagram Edits, using her style profile or a style she describes. Can also match the captions of a video she likes (it measures the sample, shows what it found, and asks before updating her profile). Checks safe zones, readability, overlap and spelling."
+when_to_use: "Use when she says add captions, change the captions, make the captions bigger, restyle captions, or match the captions in this video. Works on the current Edits project or one she names."
 argument-hint: "[project name or folder] [match <video file>] [style description]"
 model: sonnet
 effort: medium
-allowed-tools: Read Write Edit Bash(python3 *) Bash(bash *) Bash(ffmpeg *) Bash(ffprobe *) Bash(mkdir *) Bash(cp *) Bash(ls *) Bash(open *) Glob Grep AskUserQuestion ToolSearch mcp__plugin_reel-kit_edits mcp__edits
+allowed-tools: Read Write Edit Bash(python3 *) Bash(bash *) Bash(ffmpeg *) Bash(ffprobe *) Bash(mkdir *) Bash(cp *) Bash(ls *) Bash(open *) Glob Grep AskUserQuestion ToolSearch Agent mcp__plugin_reel-kit_edits mcp__edits
 ---
 
 Scripts folder (use this expanded path in every Bash call): `${CLAUDE_PLUGIN_ROOT}/scripts`

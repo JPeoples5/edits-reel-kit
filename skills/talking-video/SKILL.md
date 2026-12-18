@@ -1,7 +1,7 @@
 ---
 name: talking-video
-description: Edit a talk-to-camera video (get ready with me, tips, market updates) in Instagram Edits: best take per line, repeated starts removed, pauses cut, a jump cut per sentence, optional cutaway B-roll or product shots, an optional hook title, and captions. Exports an MP4 and leaves an editable Edits project.
-when_to_use: Use for videos where she talks to the camera, such as GRWM, advice, a day in the life or a quick update. She may say "edit my talking video", "clean up this take", or add "quality" for the slower, more careful version.
+description: "Edit a talk-to-camera video (get ready with me, tips, market updates) in Instagram Edits: best take per line, repeated starts removed, pauses cut, a jump cut per sentence, optional cutaway B-roll or product shots, an optional hook title, and captions. Exports an MP4 and leaves an editable Edits project."
+when_to_use: "Use for videos where she talks to the camera, such as GRWM, advice, a day in the life or a quick update. She may say \"edit my talking video\", \"clean up this take\", or add \"quality\" for the slower, more careful version."
 argument-hint: "[project folder] [quality]"
 model: sonnet
 effort: medium

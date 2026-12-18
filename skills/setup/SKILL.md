@@ -1,7 +1,7 @@
 ---
 name: setup
-description: First-time setup for Reel Kit, and "update my style". Checks the Mac, installs the helper tools, connects Instagram Edits, discovers which Edits tools exist, asks about her videos, and learns her editing style from sample videos.
-when_to_use: Use when she says setup, get started, set up reel kit, connect Edits, update my style, add a sample video, or when the profile files or the Edits connection are missing.
+description: "First-time setup for Reel Kit, and \"update my style\". Checks the Mac, installs the helper tools, connects Instagram Edits, discovers which Edits tools exist, asks about her videos, and learns her editing style from sample videos."
+when_to_use: "Use when she says setup, get started, set up reel kit, connect Edits, update my style, add a sample video, or when the profile files or the Edits connection are missing."
 argument-hint: "[update-style | reconnect]"
 model: sonnet
 effort: medium
@@ -20,14 +20,14 @@ If the argument is `update-style`, skip to step 6 (and ask whether any answers i
 Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/check_mac.sh"`. Lines starting `FIX` need fixing before going on; `NOTE` lines are information. Explain each FIX in plain words using the fix text. Needs: a Mac with an M-series chip, macOS 15.1 or newer, the Edits app, ffmpeg, a transcription tool. If it says this is not a Mac, tell her the kit only works on the Mac that runs Edits and stop.
 
 ## 2. Install the helper tools
-Tell her what is about to be installed: ffmpeg (reads and measures video), whisper-cpp (turns speech into text on her own Mac, nothing is uploaded) and a small speech model (about 150 MB). Then run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/install_tools.sh"`.
+Tell her what is about to be installed: ffmpeg (reads and measures video), whisper-cpp (turns speech into text on her own Mac, nothing is uploaded) and an English speech model (the default, small.en, is about 470 MB, roughly half a gigabyte, and is better on names and street names; the quick option, base.en, is about 150 MB but less accurate on names). Tell her the size before downloading and offer the quick option if her internet is slow. Then run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/install_tools.sh"` (add `--model base.en` for the quick option).
 - Exit 10 means Homebrew (the standard Mac tool installer) is missing. Show her the one line the script printed, explain it asks for her Mac password itself, wait until she says it is done, then run the script again. Never use sudo yourself.
 - If `python3` was a FIX, tell her to run `xcode-select --install`, click Install and wait.
 Run `check_mac.sh` again and confirm nothing is left to fix (the Edits server line may still be a NOTE).
 
 ## 3. Connect Edits
 1. In Edits: click her profile picture (top right), Automation, turn on Enable automation server. The app shows an access token; keep Edits open.
-2. Plugin route (preferred): Claude Code asks for the "Edits access token" when the plugin is enabled. If she skipped it, she can type `/plugin`, pick reel-kit, choose Configure options and paste the token there (it is stored safely, not in a file). Then run `/reload-plugins`.
+2. Plugin route (preferred): Claude Code asks for the "Edits access token" when the plugin is enabled. If she skipped it, she can type `/plugin`, pick reel-kit, choose Configure options (the wording may differ slightly; look for the plugin's settings or options) and paste the token there (it is stored safely, not in a file). Then run `/reload-plugins`.
    App route (alternative): in Edits, under "Connect an AI client", click copy next to Claude Code, paste that command into Terminal and press Return, then restart Claude Code. If she does both, that is fine: use whichever connection works. Tell her never to paste the token into this chat.
 3. Look for the tools: search for tools with "edits" in the name (use ToolSearch if tools are loaded on demand). Note the exact prefix you see.
 4. If no Edits tools appear, give the 3 most likely causes in this order: (a) the automation server is off or Edits is closed (turn it on, keep the app open); (b) the token is missing, old or mistyped (click regenerate in Edits, paste the new one in `/plugin` Configure, run `/reload-plugins`); (c) Claude Code needs a restart after the first connection, or a second Edits entry shadows the first (check `claude mcp list` in Terminal). Retry once after each fix. If still stuck, stop and say what you tried.

@@ -356,7 +356,63 @@ def frontmatter(path):
     return out
 
 
+def strict_frontmatter_check(path):
+    """Parse the frontmatter strictly. Uses PyYAML when present; otherwise rejects
+    an unquoted ': ' (or ' #') inside a plain scalar, which is what breaks YAML."""
+    text = Path(path).read_text(encoding="utf-8")
+    head = text.split("\n---\n", 1)[0][4:]
+    try:
+        import yaml
+    except ImportError:
+        yaml = None
+    if yaml:
+        data = yaml.safe_load(head)
+        assert isinstance(data, dict), path
+        for k, v in data.items():
+            assert isinstance(v, (str, int, float, bool, list)), "%s: %s parsed oddly" % (path, k)
+        return data
+    for line in head.splitlines():
+        if line.startswith(" ") or ":" not in line:
+            continue
+        key, val = line.split(":", 1)
+        val = val.strip()
+        if val.startswith('"') or val.startswith("'") or val.startswith("["):
+            continue
+        assert ": " not in val and " #" not in val, "%s: unquoted ': ' in value of %s" % (path, key)
+    return {}
+
+
 class Docs(unittest.TestCase):
+    def test_frontmatter_is_strict_yaml(self):
+        files = list((ROOT / "skills").glob("*/SKILL.md")) + list((ROOT / "agents").glob("*.md"))
+        self.assertEqual(len(files), 10)
+        for p in files:
+            strict_frontmatter_check(p)
+        # the fallback rule itself rejects the known bad shape
+        import tempfile as _t
+        with _t.TemporaryDirectory() as d:
+            bad = Path(d) / "bad.md"
+            bad.write_text("---\nname: x\ndescription: Edit a video: fast\n---\nbody\n")
+            try:
+                import yaml  # noqa: F401
+                with self.assertRaises(Exception):
+                    strict_frontmatter_check(bad)
+            except ImportError:
+                with self.assertRaises(AssertionError):
+                    strict_frontmatter_check(bad)
+
+    def test_agent_tool_allowed_where_agents_are_used(self):
+        for p in (ROOT / "skills").glob("*/SKILL.md"):
+            text = p.read_text(encoding="utf-8")
+            if "reel-kit:checker" in text or "reel-kit:reviewer" in text or "reel-kit:picker" in text:
+                self.assertIn(" Agent ", frontmatter(p)["allowed-tools"] + " ", p)
+
+    def test_license_and_default_model(self):
+        self.assertIn("MIT License", (ROOT / "LICENSE").read_text())
+        pj = json.load(_open(ROOT / ".claude-plugin" / "plugin.json"))
+        self.assertEqual(pj["license"], "MIT")
+        self.assertIn('MODEL_NAME="small.en"', (ROOT / "scripts" / "install_tools.sh").read_text())
+
     def test_skills_have_frontmatter_and_stay_short(self):
         skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
         self.assertEqual([p.parent.name for p in skills],
@@ -479,6 +535,8 @@ class Cli(unittest.TestCase):
             r = run(["bash", SCRIPTS / "install_tools.sh", "--dry-run"], env=env)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("(dry run) brew install whisper-cpp", r.stdout)
+            self.assertIn("small.en", r.stdout)
+            self.assertIn("470 MB", r.stdout)
             self.assertFalse((Path(tmp) / "h2").exists())
             self.assertFalse((Path(tmp) / "brew.log").exists())
 

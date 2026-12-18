@@ -1,7 +1,7 @@
 ---
 name: montage
-description: Edit a montage in Instagram Edits: short clips with little or no talking, such as a neighborhood tour, a before and after, or a day in clips. Picks the best steady part of every clip, orders them for flow, lands cuts on a music beat if she gives a tempo, adds an optional title (and captions only if there is speech), and exports an MP4.
-when_to_use: Use for videos made of many short clips set to music, a lifestyle or neighborhood reel, a new-listing teaser or a recap. She may say "make a montage", "cut these clips together", or add "quality" for the slower, more careful version.
+description: "Edit a montage in Instagram Edits: short clips with little or no talking, such as a neighborhood tour, a before and after, or a day in clips. Picks the best steady part of every clip, orders them for flow, lands cuts on a music beat if she gives a tempo, adds an optional title (and captions only if there is speech), and exports an MP4."
+when_to_use: "Use for videos made of many short clips set to music, a lifestyle or neighborhood reel, a new-listing teaser or a recap. She may say \"make a montage\", \"cut these clips together\", or add \"quality\" for the slower, more careful version."
 argument-hint: "[project folder] [quality]"
 model: sonnet
 effort: medium

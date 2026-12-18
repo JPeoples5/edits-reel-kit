@@ -15,7 +15,7 @@ claude --plugin-dir ~/edits-reel-kit
 ```
 Then, inside Claude Code:
 - [ ] `/help` lists `reel-kit:setup`, `property-tour`, `talking-video`, `montage`, `captions`, `revise`, `help`.
-- [ ] If the Edits access token prompt did not appear, open `/plugin`, pick `reel-kit`, Configure options, paste the token. Then `/reload-plugins`. (If `--plugin-dir` does not offer the prompt, use `claude plugin configure reel-kit` in Terminal, or the app's copy-command route from the README.)
+- [ ] If the Edits access token prompt did not appear, open `/plugin`, pick `reel-kit`, then its settings or options (the menu wording may differ), and paste the token. Then `/reload-plugins`. (If `--plugin-dir` does not offer the prompt, use `claude plugin configure reel-kit` in Terminal, or the app's copy-command route from the README.)
 - [ ] The marketplace route works too: `/plugin marketplace add ~/edits-reel-kit` then `/plugin install reel-kit@edits-reel-kit`.
 
 ## 2. Run setup
