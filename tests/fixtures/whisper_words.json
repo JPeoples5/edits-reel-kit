@@ -1,0 +1,634 @@
+{
+ "systeminfo": "fixture",
+ "model": {
+  "type": "base"
+ },
+ "params": {
+  "language": "en"
+ },
+ "result": {
+  "language": "en"
+ },
+ "transcription": [
+  {
+   "timestamps": {
+    "from": "00:00:00,200",
+    "to": "00:00:00,600"
+   },
+   "offsets": {
+    "from": 200,
+    "to": 600
+   },
+   "text": " Welcome",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 200,
+      "to": 200
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " Welcome",
+     "offsets": {
+      "from": 200,
+      "to": 600
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:00,620",
+    "to": "00:00:00,750"
+   },
+   "offsets": {
+    "from": 620,
+    "to": 750
+   },
+   "text": " to",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 620,
+      "to": 620
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " to",
+     "offsets": {
+      "from": 620,
+      "to": 750
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:00,770",
+    "to": "00:00:00,900"
+   },
+   "offsets": {
+    "from": 770,
+    "to": 900
+   },
+   "text": " the",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 770,
+      "to": 770
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " the",
+     "offsets": {
+      "from": 770,
+      "to": 900
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:00,950",
+    "to": "00:00:01,580"
+   },
+   "offsets": {
+    "from": 950,
+    "to": 1580
+   },
+   "text": " kitchen",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 950,
+      "to": 950
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " kitchen",
+     "offsets": {
+      "from": 950,
+      "to": 1580
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:01,580",
+    "to": "00:00:01,600"
+   },
+   "offsets": {
+    "from": 1580,
+    "to": 1600
+   },
+   "text": ".",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 1580,
+      "to": 1580
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": ".",
+     "offsets": {
+      "from": 1580,
+      "to": 1600
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:02,600",
+    "to": "00:00:02,850"
+   },
+   "offsets": {
+    "from": 2600,
+    "to": 2850
+   },
+   "text": " This",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 2600,
+      "to": 2600
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " This",
+     "offsets": {
+      "from": 2600,
+      "to": 2850
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:02,900",
+    "to": "00:00:03,300"
+   },
+   "offsets": {
+    "from": 2900,
+    "to": 3300
+   },
+   "text": " island,",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 2900,
+      "to": 2900
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " island,",
+     "offsets": {
+      "from": 2900,
+      "to": 3300
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:03,700",
+    "to": "00:00:03,950"
+   },
+   "offsets": {
+    "from": 3700,
+    "to": 3950
+   },
+   "text": " this",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 3700,
+      "to": 3700
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " this",
+     "offsets": {
+      "from": 3700,
+      "to": 3950
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:04,000",
+    "to": "00:00:04,400"
+   },
+   "offsets": {
+    "from": 4000,
+    "to": 4400
+   },
+   "text": " island",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 4000,
+      "to": 4000
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " island",
+     "offsets": {
+      "from": 4000,
+      "to": 4400
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:04,450",
+    "to": "00:00:04,600"
+   },
+   "offsets": {
+    "from": 4450,
+    "to": 4600
+   },
+   "text": " is",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 4450,
+      "to": 4450
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " is",
+     "offsets": {
+      "from": 4450,
+      "to": 4600
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:04,650",
+    "to": "00:00:05,300"
+   },
+   "offsets": {
+    "from": 4650,
+    "to": 5300
+   },
+   "text": " huge.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 4650,
+      "to": 4650
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " huge.",
+     "offsets": {
+      "from": 4650,
+      "to": 5300
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:06,000",
+    "to": "00:00:06,200"
+   },
+   "offsets": {
+    "from": 6000,
+    "to": 6200
+   },
+   "text": " We",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 6000,
+      "to": 6000
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " We",
+     "offsets": {
+      "from": 6000,
+      "to": 6200
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:06,250",
+    "to": "00:00:06,450"
+   },
+   "offsets": {
+    "from": 6250,
+    "to": 6450
+   },
+   "text": " don",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 6250,
+      "to": 6250
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " don",
+     "offsets": {
+      "from": 6250,
+      "to": 6450
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:06,450",
+    "to": "00:00:06,600"
+   },
+   "offsets": {
+    "from": 6450,
+    "to": 6600
+   },
+   "text": "'t",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 6450,
+      "to": 6450
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": "'t",
+     "offsets": {
+      "from": 6450,
+      "to": 6600
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:06,650",
+    "to": "00:00:06,900"
+   },
+   "offsets": {
+    "from": 6650,
+    "to": 6900
+   },
+   "text": " love",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 6650,
+      "to": 6650
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " love",
+     "offsets": {
+      "from": 6650,
+      "to": 6900
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:06,950",
+    "to": "00:00:07,500"
+   },
+   "offsets": {
+    "from": 6950,
+    "to": 7500
+   },
+   "text": " it.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 6950,
+      "to": 6950
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " it.",
+     "offsets": {
+      "from": 6950,
+      "to": 7500
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:08,000",
+    "to": "00:00:09,000"
+   },
+   "offsets": {
+    "from": 8000,
+    "to": 9000
+   },
+   "text": " [BLANK_AUDIO]",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 8000,
+      "to": 8000
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " [BLANK_AUDIO]",
+     "offsets": {
+      "from": 8000,
+      "to": 9000
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:09,100",
+    "to": "00:00:09,500"
+   },
+   "offsets": {
+    "from": 9100,
+    "to": 9500
+   },
+   "text": " Perfect",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 9100,
+      "to": 9100
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " Perfect",
+     "offsets": {
+      "from": 9100,
+      "to": 9500
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:09,550",
+    "to": "00:00:09,700"
+   },
+   "offsets": {
+    "from": 9550,
+    "to": 9700
+   },
+   "text": " for",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 9550,
+      "to": 9550
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " for",
+     "offsets": {
+      "from": 9550,
+      "to": 9700
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "timestamps": {
+    "from": "00:00:09,750",
+    "to": "00:00:10,400"
+   },
+   "offsets": {
+    "from": 9750,
+    "to": 10400
+   },
+   "text": " families.",
+   "tokens": [
+    {
+     "text": "[_BEG_]",
+     "offsets": {
+      "from": 9750,
+      "to": 9750
+     },
+     "id": 50363,
+     "p": 0.9
+    },
+    {
+     "text": " families.",
+     "offsets": {
+      "from": 9750,
+      "to": 10400
+     },
+     "id": 1,
+     "p": 0.8
+    }
+   ]
+  }
+ ]
+}

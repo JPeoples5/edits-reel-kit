@@ -555,7 +555,7 @@ def transcribe(src, work_dir, clip_id, duration, silences=None, language="en", m
                      "-l", language, "-np", "-of", prefix], timeout=1800)
             jf = Path(str(prefix) + ".json")
             if r.returncode != 0 or not jf.exists():
-                raise TranscribeError("whisper failed: %s" % text_of(r.stderr)[-300:])
+                raise TranscribeError("whisper failed: %s" % " ".join(text_of(r.stderr).split())[-200:])
             for w in parse_whisper_json(read_json(jf)):
                 w["s"] = round(w["s"] + a, 3)
                 w["e"] = round(w["e"] + a, 3)
@@ -633,8 +633,8 @@ def make_sheet(video, out_path, start, fps, width, height, rulers=False, safe_zo
             wfrac = 0.14 if k == 5 else 0.07
             chain.append("drawbox=x=0:y=ih*%d/10-1:w=iw*%s:h=2:color=yellow@0.95:t=fill" % (k, wfrac))
     if safe_zone:
-        chain.append("drawbox=x=0:y=ih*0.12:w=iw:h=1:color=red@0.8:t=fill")
-        chain.append("drawbox=x=0:y=ih*0.80:w=iw:h=1:color=red@0.8:t=fill")
+        chain.append("drawbox=x=0:y=ih*0.12:w=iw:h=2:color=red@0.8:t=fill")
+        chain.append("drawbox=x=0:y=ih*0.80:w=iw:h=2:color=red@0.8:t=fill")
     if label:
         font = font or font_path()
         if font:
@@ -685,10 +685,18 @@ def motion_series(path, duration, width_hint=96, fps=None):
 
 
 def _pct_rank(values):
+    """Percentile rank 0..1 with ties sharing the same (average) rank."""
     order = sorted(range(len(values)), key=lambda i: values[i])
     out = [0.0] * len(values)
-    for rank, i in enumerate(order):
-        out[i] = rank / float(max(1, len(values) - 1))
+    i, n = 0, len(order)
+    while i < n:
+        j = i
+        while j + 1 < n and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        r = (i + j) / 2.0 / float(max(1, n - 1))
+        for k in range(i, j + 1):
+            out[order[k]] = r
+        i = j + 1
     return out
 
 
@@ -767,3 +775,43 @@ def scan_fair_housing(text: str) -> list:
             out.append({"phrase": m.group(0), "why": why, "neutral_rewrite": rewrite,
                         "note": "Flag only. Not legal advice."})
     return out
+
+
+def make_timed_sheet(video, out_path, times, width, height, safe_zone=True, rulers=False,
+                     font=None, sheet_w=1500, labels=None):
+    """Contact sheet of frames at specific times (seconds). Used for checking
+    an export: red lines mark the default safe zones (top 12% and bottom 20%).
+    Returns the times that made it onto the sheet, or None on failure."""
+    cols, rows, cw, ch = sheet_layout(width, height, sheet_w)
+    times = list(times)[: cols * rows]
+    font = font or font_path()
+    tmp = Path(tempfile.mkdtemp(prefix="reelkit-sheet-"))
+    try:
+        got = []
+        for i, t in enumerate(times):
+            chain = ["scale=%d:%d:force_original_aspect_ratio=decrease" % (cw, ch),
+                     "pad=%d:%d:(ow-iw)/2:(oh-ih)/2:color=black" % (cw, ch)]
+            if rulers:
+                for k in range(1, 10):
+                    chain.append("drawbox=x=0:y=ih*%d/10-1:w=iw*%s:h=2:color=yellow@0.95:t=fill" % (k, 0.14 if k == 5 else 0.07))
+            if safe_zone:
+                chain.append("drawbox=x=0:y=ih*0.12:w=iw:h=2:color=red@0.8:t=fill")
+                chain.append("drawbox=x=0:y=ih*0.80:w=iw:h=2:color=red@0.8:t=fill")
+            if font:
+                label = (labels[i] if labels else "%.1fs" % t).replace("'", "")
+                chain.append("drawtext=fontfile='%s':text='%s':x=4:y=4:fontsize=%d:fontcolor=white:box=1:boxcolor=black@0.65"
+                             % (_esc(font), _esc(label), max(12, cw // 14)))
+            r = run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "%.3f" % max(0.0, t),
+                     "-i", str(video), "-frames:v", "1", "-an", "-vf", ",".join(chain),
+                     str(tmp / ("f%02d.png" % (len(got) + 1)))], timeout=120)
+            if r.returncode == 0 and (tmp / ("f%02d.png" % (len(got) + 1))).exists():
+                got.append(t)
+        if not got:
+            return None
+        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+        r = run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-framerate", "1",
+                 "-i", str(tmp / "f%02d.png"), "-vf", "tile=%dx%d:padding=2:margin=2:color=black" % (cols, rows),
+                 "-frames:v", "1", "-q:v", "3", str(out_path)], timeout=120)
+        return got if r.returncode == 0 and Path(out_path).exists() else None
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

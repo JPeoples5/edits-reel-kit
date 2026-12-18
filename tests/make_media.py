@@ -49,8 +49,8 @@ def main(out):
        out / "land.mp4")
     ff("-display_rotation", "90", "-i", out / "land.mp4", "-c", "copy", brl / "rotated_exterior.mov")
     # b-roll with three hard cuts (different colors), 6 s
-    f = ("color=c=red:s=1080x1920:d=2:r=30[a];color=c=green:s=1080x1920:d=2:r=30[b];"
-         "color=c=blue:s=1080x1920:d=2:r=30[c];[a][b][c]concat=n=3:v=1:a=0[v]")
+    f = ("color=c=black:s=1080x1920:d=2:r=30[a];color=c=white:s=1080x1920:d=2:r=30[b];"
+         "color=c=gray:s=1080x1920:d=2:r=30[c];[a][b][c]concat=n=3:v=1:a=0[v]")
     ff("-filter_complex", f, "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", brl / "kitchen_cuts.mp4")
     # sharp 3 s then blurred 3 s (for the window picker)
     f = ("testsrc2=s=1080x1920:r=30:d=6,split[a][b];[a]trim=0:3,setpts=PTS-STARTPTS[s];"
@@ -65,8 +65,8 @@ def main(out):
     if font:
         fx = (",drawtext=fontfile='%s':text='HELLO FROM THE KITCHEN':x=(w-tw)/2:y=h*0.62:fontsize=64:"
               "fontcolor=white:borderw=4:bordercolor=black" % font)
-    f = ("color=c=0x335577:s=1080x1920:d=2.5:r=30[a];color=c=0x775533:s=1080x1920:d=2.5:r=30[b];"
-         "color=c=0x337755:s=1080x1920:d=5:r=30[c];[a][b][c]concat=n=3:v=1:a=0[v0];[v0]null%s[v]" % fx)
+    f = ("color=c=0x101010:s=1080x1920:d=2.5:r=30[a];color=c=0xe0e0e0:s=1080x1920:d=2.5:r=30[b];"
+         "color=c=0x606060:s=1080x1920:d=5:r=30[c];[a][b][c]concat=n=3:v=1:a=0[v0];[v0]null%s[v]" % fx)
     ff("-filter_complex", f, "-f", "lavfi", "-i", tone_with_gaps(10, [(4, 5)]), "-map", "[v]", "-map", "0:a",
        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", out / "samples" / "sample.mp4")
 

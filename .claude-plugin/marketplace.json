@@ -3,6 +3,9 @@
   "owner": {
     "name": "Jeremiah Peoples"
   },
+  "metadata": {
+    "description": "Reel Kit: let Claude Code edit short-form Reels inside Instagram Edits for Mac."
+  },
   "plugins": [
     {
       "name": "reel-kit",

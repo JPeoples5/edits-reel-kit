@@ -14,7 +14,7 @@ project's work/ folder.
 Usage:
   prep_footage.py PROJECT_DIR [--out DIR] [--no-sheets] [--no-transcribe]
                   [--no-motion] [--window SECONDS] [--max-sheets N]
-Output: work/prep.json (plus work/transcripts/, work/sheets/, work/transcript-all.txt)
+Output: work/prep-brief.md (read this first), work/prep.json (plus work/transcripts/, work/sheets/, work/transcript-all.txt)
 """
 from __future__ import annotations
 
@@ -173,6 +173,48 @@ def write_readable_transcript(clips, out_path):
         Path(out_path).write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_brief(result, out_path):
+    """A compact text version of prep.json: this is what Claude reads first."""
+    L = ["# Footage brief", "", "Mode hint: **%s** (%s)" % (result["mode_hint"]["mode"], "; ".join(result["mode_hint"]["why"])), ""]
+    tr = result["transcriber"]
+    L.append("Transcriber: %s" % ("%s (%s)" % (tr["tool"], tr["model"]) if tr["used"] else "none, using silence-based segments"))
+    L.append("")
+    for c in result["clips"]:
+        if c.get("error"):
+            L.append("- **%s** (%s): could not be read" % (c["id"], c["path"]))
+            continue
+        bits = ["%s" % c["role"], rk.fmt_time(c.get("duration"))]
+        if c.get("width"):
+            bits.append("%dx%d %s%s%s" % (c["width"], c["height"], c.get("orientation", ""),
+                                         ", HDR" if c.get("hdr") else "", ", variable fps" if c.get("vfr") else ""))
+        if c.get("has_audio") and c.get("loudness"):
+            bits.append("%s LUFS" % c["loudness"].get("integrated_lufs"))
+        if "speech_ratio" in c and c.get("has_audio"):
+            bits.append("speech %d%%" % round(c["speech_ratio"] * 100))
+        L.append("- **%s** `%s`: %s" % (c["id"], c["path"], ", ".join(bits)))
+        if c.get("scene_cuts"):
+            L.append("  - picture cuts at: %s" % ", ".join("%.1f" % x for x in c["scene_cuts"][:20]))
+        if c.get("speech_segments") and not c.get("transcript"):
+            L.append("  - voiced stretches: %s" % ", ".join("%.1f-%.1f" % tuple(x) for x in c["speech_segments"][:20]))
+        if c.get("best_windows"):
+            L.append("  - best steady windows: %s" % ", ".join("%.2f-%.2f (score %.2f)" % (w["start"], w["end"], w["score"]) for w in c["best_windows"]))
+        for r in c.get("restarts") or []:
+            L.append("  - possible restart at %.2f s: \"%s\" said again at %.2f s" % (r["first_at"], r["text"], r["repeat_at"]))
+        for g in c.get("retakes") or []:
+            L.append("  - line read %d times: %s" % (len(g["takes"]), "; ".join("%.1f-%.1f s" % (t["start"], t["end"]) for t in g["takes"])))
+        if c.get("sheets"):
+            L.append("  - contact sheet(s): %s" % ", ".join(sh["path"] for sh in c["sheets"]))
+        if c.get("transcript"):
+            L.append("  - transcript: %s (%d words); readable copy in work/transcript-all.txt" % (c["transcript"], c.get("word_count", 0)))
+        elif c.get("transcript_note"):
+            L.append("  - no transcript: %s" % c["transcript_note"])
+        for w in c["warnings"]:
+            L.append("  - note: %s" % w)
+    if result.get("skipped"):
+        L += ["", "Skipped: " + "; ".join(result["skipped"])]
+    Path(out_path).write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", help="project folder (contains footage/ and broll/)")
@@ -228,9 +270,10 @@ def main(argv=None):
     out_json = Path(args.out) / "prep.json"
     rk.write_json(out_json, result)
     write_readable_transcript(clips, Path(args.out) / "transcript-all.txt")
+    write_brief(result, Path(args.out) / "prep-brief.md")
 
     # short human summary
-    print("Prepared %d clip(s). Details: %s" % (len(clips), out_json))
+    print("Prepared %d clip(s). Read first: %s (details: %s)" % (len(clips), Path(args.out) / "prep-brief.md", out_json))
     if not whisper_ok[0] and not args.no_transcribe:
         print("Note: %s" % whisper_ok[1])
     for c in clips:

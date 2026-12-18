@@ -1,3 +1,22 @@
+# macOS and editors
+.DS_Store
+._*
+*.swp
+.idea/
+.vscode/
+
+# Python
 __pycache__/
 *.pyc
-.DS_Store
+
+# Anything the kit or the tests generate
+work/
+exports/
+.analysis/
+.tools/
+*.part
+.claude/settings.local.json
+
+# Never commit tokens or local config
+.env
+*.token
