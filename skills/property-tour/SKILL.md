@@ -38,7 +38,7 @@ Write (Light) or request (Quality) `work/cut-plan.json` in the format in the pla
 - **Quality:** use the Agent tool with `subagent_type` `reel-kit:picker`. Give it the project folder, format `property-tour`, the mode, the target length, the scripts folder (the expanded path above) and the playbook path. It writes the plan and runs the plan check. Read its summary and the plan. If the Agent tool refuses Opus or is unavailable, say so in one line and continue as Light.
 Plan rules (playbook sections 6 and 7 hold the detail):
 1. One best take per line; delivery first; remove hidden restarts; start on the voiced onset; about 2 frames of tail; split on pauses of 0.5 s or more.
-2. Open on the strongest exterior or hero shot. Follow the walkthrough order of rooms. Match each shot to the words said at that moment ("kitchen" gets a kitchen shot). Mute B-roll sound.
+2. Open on the strongest exterior or hero shot. Follow the walkthrough order of rooms. Match each shot to the words said at that moment ("kitchen" gets a kitchen shot). Mute B-roll sound. B-roll is full frame; upper 50 only if she asks (playbook section 7).
 3. Shot lengths follow her style profile (median shot length); no clip range used twice; nothing from her never-show list.
 4. If the plan runs over the target by more than 15 percent, drop the weakest line or room and tell her which one. Do not cut anything else silently.
 5. Title block from step 1 (start 0, end about 3 s) if she wants one.

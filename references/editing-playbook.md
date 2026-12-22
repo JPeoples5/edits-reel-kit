@@ -81,6 +81,8 @@ Times are seconds in the source file. Each segment is one spoken line (or one st
 
 ## 7. B-roll (cutaway shots)
 
+- **Layout: full frame by default.** Every B-roll shot fills the whole 9:16 frame and covers the speaker, the opening shot included. **Upper 50** (B-roll in the top half, the speaker's face in the bottom half) is an option: use it only when she asks for it or her creator profile sets it as her default. Never switch to it on your own.
+- For an upper 50 shot, write "upper 50" in that shot's `note`, scale and crop the B-roll into the top half, and move the speaker down so the face sits clear in the bottom half. Render a frame to check it. If the tool map cannot do this, say so and use full frame.
 - Match each shot to the words said at that moment: "kitchen" gets a kitchen shot, "backyard" the yard. When several shots cover one line, keep the room order of the walkthrough (exterior, entry, living, kitchen, bedrooms, bath, outdoor).
 - Open on the strongest exterior or hero shot. End on a payoff (best view, curb shot, call to action).
 - Shot length comes from her style profile (the median shot length). Without one: 1.5 to 3 s for rooms, 0.8 to 1.5 s for quick detail cuts. Use the prep brief "best steady windows" for the start point and avoid the first and last 0.3 s of a clip (camera wobble).

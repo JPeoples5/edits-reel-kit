@@ -29,7 +29,7 @@ If an Edits tool errors twice, stop and tell her plainly. Ask before anything th
   2. Hidden restart sweep on every chosen range: start on the later, clean read.
   3. Cut every pause of 0.5 s or more by splitting the line. Start each cut on the voiced onset and leave about 2 frames of tail.
   4. A hard jump cut per sentence (about 2.5 to 4 s each). Each segment's `talk` shot uses the voice's own file at the same time so lips stay in sync.
-  5. If `broll/` has files: cover some lines with cutaways (role `broll`, muted) where the shot matches the words, never more than about 40 percent of the time, and never in the first line unless she asked. Product shots go on the line that names the product.
+  5. If `broll/` has files: cover some lines with cutaways (role `broll`, muted) where the shot matches the words, never more than about 40 percent of the time, and never in the first line unless she asked. Product shots go on the line that names the product. Cutaways are full frame; upper 50 only if she asks (playbook section 7).
   6. Open on the strongest moment, not a greeting that wastes the first second; if the first line is a greeting, start the cut on its energetic part or lead with the hook line. Tell her if you reorder anything.
   7. Hook title (if wanted): short, in the first 3 seconds, in the title block of the plan.
   8. If the total is over the target by more than 15 percent, name the lines that could go and ask; never cut content silently.
