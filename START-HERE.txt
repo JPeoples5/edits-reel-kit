@@ -1,0 +1,193 @@
+REEL KIT: START HERE
+====================
+
+Reel Kit lets Claude edit your Reels for you inside Instagram's Edits
+app on your Mac. You describe the video in plain English. Claude cuts
+the clips, adds titles and captions, and leaves you a project you can
+still change by hand.
+
+You only do this setup once. Take it one step at a time.
+
+Watch this first (5 minutes). It shows Steps 2 and 3 on screen:
+"How to Connect Claude Code to Instagram Edits" by TechPP
+https://www.youtube.com/watch?v=q0RiV6UmsN8
+
+
+WHAT YOU NEED
+-------------
+- A Mac with an M1 chip or newer, on macOS 15.1 or newer.
+  To check: click the Apple logo (top left), then About This Mac.
+- An Instagram account.
+- A paid Claude plan (Pro or higher). The free plan will not work.
+- About 1 GB of free space.
+
+
+STEP 1. INSTALL THE TWO APPS
+----------------------------
+A. Edits
+   1. Go to https://edits.instagram.com/desktop/
+   2. Click "Get Edits for Mac", open the download, and drag Edits
+      into Applications if it asks.
+   3. Open Edits and sign in with Instagram.
+
+B. Claude Code
+   This runs in Terminal, an app already on your Mac where you type
+   or paste commands.
+   1. Hold Command and press the Space bar. Type Terminal. Press
+      Return.
+   2. Copy this line, paste it into Terminal, and press Return:
+
+curl -fsSL https://claude.ai/install.sh | bash
+
+   3. When it finishes, close Terminal and open it again.
+   4. Type this and press Return:
+
+claude
+
+   5. Follow the steps to sign in with your Claude account.
+   6. When you are signed in, type /exit and press Return.
+
+   If it says "command not found: claude", see IF SOMETHING GOES WRONG
+   at the bottom.
+
+
+STEP 2. TURN ON AUTOMATION IN EDITS
+-----------------------------------
+1. Open Edits. On the projects page, click your profile picture at the
+   top right.
+2. Click Automation.
+3. Turn on "Enable automation server".
+4. Under "Connect an AI client", find Claude Code and click Copy next
+   to it.
+
+What you just copied has a secret access token inside it. Treat it like
+a password. Never text it, email it, or paste it into a chat, not even
+a chat with Claude. It only goes into Terminal, in the next step.
+
+
+STEP 3. CONNECT CLAUDE TO EDITS
+-------------------------------
+1. Open Terminal.
+2. Press Command and V to paste what you copied. Press Return.
+3. It should say that it added the edits server.
+
+Leave Edits open.
+
+
+STEP 4. ADD REEL KIT
+--------------------
+In Terminal, paste each line on its own and press Return after each.
+Wait for the first one to finish before you paste the second.
+
+claude plugin marketplace add JPeoples5/edits-reel-kit
+
+claude plugin install reel-kit@edits-reel-kit
+
+Each one should say "Successfully". The second one may mention an
+option that is "not yet set". That is fine. If anything asks you for an
+"Edits access token", skip it. Step 3 already took care of that.
+
+If a box pops up asking to install "command line developer tools",
+click Install, wait for it to finish, then paste the first line again.
+
+
+STEP 5. LET REEL KIT SET ITSELF UP
+----------------------------------
+1. Make sure Edits is open.
+2. In Terminal, paste this and press Return:
+
+cd ~/Movies && claude
+
+3. If it asks whether you trust this folder, choose Yes.
+4. Type this and press Return:
+
+/reel-kit:setup
+
+Claude now walks you through the rest. It will:
+- check your Mac
+- install a few free helper tools (about half a gigabyte)
+- make a small test project in Edits
+- ask about the videos you make
+
+Two things to expect:
+- Claude asks permission before it does things. Read each one, and
+  choose Yes if it matches what you are doing.
+- It may ask you to install something called Homebrew and type your Mac
+  password. Nothing shows on screen while you type the password. That
+  is normal. Type it and press Return.
+
+
+MAKING A VIDEO
+--------------
+1. Open Edits and check that automation is on (Step 2, items 1 to 3).
+2. Open Terminal, paste this, and press Return:
+
+cd ~/Movies && claude
+
+3. Type one of these and press Return:
+
+/reel-kit:talking-video     you talking to the camera
+/reel-kit:property-tour     a home or property tour
+/reel-kit:montage           short clips with little talking
+
+4. Tell Claude where your clips are and what you want. For example:
+   "My clips are in Downloads. Make a 30 second video with captions."
+
+Your original clips are not changed.
+
+To change something, just say so: "make the captions bigger" or "cut
+the second line".
+
+Cutaway shots fill the whole screen. If you would rather have them on
+the top half with your face below, ask for "upper 50".
+
+Add music yourself in Edits: click Audio, then Royalty free, then the
+plus button next to a song.
+
+For help at any time, type /reel-kit:help
+
+
+GETTING UPDATES
+---------------
+To get the newest Reel Kit, paste this into Terminal, press Return,
+then start Claude again:
+
+claude plugin marketplace update edits-reel-kit
+
+
+WHEN YOU ARE DONE
+-----------------
+Turn automation off: in Edits, click your profile picture, click
+Automation, and turn off "Enable automation server". Turn it back on
+next time.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+"command not found: claude"
+   Close Terminal, open it again, and retry. If it still happens, look
+   back at what the installer printed. It may show a line to paste.
+
+Claude says it cannot find or connect to Edits
+   1. Check that Edits is open and automation is on.
+   2. In Claude, type /exit. Then start it again with:
+      cd ~/Movies && claude
+   3. Still stuck? Type /exit, then do Steps 2 and 3 again. If it says
+      edits already exists, paste this first, then repeat Step 3:
+      claude mcp remove edits
+
+Edits cannot open a clip
+   The clip has to be inside your Movies folder. Ask Claude to copy it
+   there for you.
+
+You shared your token by accident
+   In Edits, go to Automation and click Regenerate. Then paste
+      claude mcp remove edits
+   into Terminal and do Steps 2 and 3 again.
+
+Anything else
+   Take a screenshot and send it to the person who gave you this. Make
+   sure the token from Step 2 is not showing in the picture.
+
+Reel Kit is a brand new first version, so a step or two may not go
+exactly as written here. If one does not, a screenshot really helps.

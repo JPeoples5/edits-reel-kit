@@ -12,10 +12,12 @@ It is built for creators who film on a phone, and it ships with three edit types
 
 Plus `/reel-kit:setup`, `/reel-kit:captions`, `/reel-kit:revise` and `/reel-kit:help`.
 
+**New to Terminal or Claude Code?** Follow [START-HERE.txt](START-HERE.txt). It covers everything from installing the apps to your first video, in plain steps.
+
 ## Requirements
 
 - A Mac with an Apple silicon chip (M1 or newer) and macOS 15.1 or newer. The automation feature is in the Mac app, and it only works on the same Mac that runs Edits.
-- The Instagram **Edits** app for Mac, signed in.
+- The Instagram **Edits** app for Mac ([download](https://edits.instagram.com/desktop/)), signed in.
 - [Claude Code](https://claude.com/claude-code) on a Claude Pro (or higher) plan.
 - Homebrew (the standard Mac tool installer). Setup installs ffmpeg and whisper-cpp with it, and downloads an English speech model (about 470 MB by default; a quicker 150 MB option exists but is less accurate on names and streets). Speech-to-text runs on your Mac; nothing is uploaded.
 
@@ -28,12 +30,7 @@ In Claude Code:
 /plugin install reel-kit@edits-reel-kit
 ```
 
-Claude Code asks for your **Edits access token** during install (see "First run"). 
-> **If the repo is private**
-> 1. Ask the owner to give your GitHub account access to the repository (they add you as a collaborator, and you accept the email invite).
-> 2. Sign in to GitHub on your Mac once: install the GitHub tool (`brew install gh`), then run `gh auth login` in Terminal and follow the steps.
->
-> If the owner makes the repository public, you can skip both steps.
+Claude Code asks for your **Edits access token** during install (see "First run").
 
 ## First run
 
@@ -41,7 +38,7 @@ Claude Code asks for your **Edits access token** during install (see "First run"
 2. Paste the token into the prompt Claude Code shows for the plugin. You can open that prompt again with `/plugin`, choose `reel-kit`, then Configure options (the menu wording may differ slightly; look for the plugin's settings or options). Then run `/reload-plugins`.
 3. Type `/reel-kit:setup`. It checks your Mac, installs the helper tools, looks at which Edits tools are available, asks about the videos you make, and learns your style from 2 to 5 finished videos you like.
 
-There are two ways to connect Claude to Edits, and you only need one. The token prompt in step 2 is the recommended way. The other way is the copy button in Edits: under "Connect an AI client", click copy next to Claude Code, paste that command into Terminal and press Return, then restart Claude Code. If you did both by accident, that is fine: Reel Kit finds whichever connection works.
+There are two ways to connect Claude to Edits, and you only need one. The token prompt in step 2 is the recommended way. The other way is the copy button in Edits: under "Connect an AI client", click copy next to Claude Code, paste that command into Terminal and press Return, then restart Claude Code. If you did both by accident, that is fine: Reel Kit finds whichever connection works. This video by TechPP shows the copy button way on screen: https://www.youtube.com/watch?v=q0RiV6UmsN8
 
 ## Light and Quality
 

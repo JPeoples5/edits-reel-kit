@@ -47,7 +47,7 @@ edits="$(ls -d /Applications/*Edits*.app "$HOME"/Applications/*Edits*.app 2>/dev
 if [ -n "$edits" ]; then
   ok "Edits app" "$edits"
 else
-  fix "Edits app" "not found in Applications" "install Edits from the Mac App Store, open it once and sign in with Instagram"
+  fix "Edits app" "not found in Applications" "download Edits from https://edits.instagram.com/desktop/ , open it once and sign in with Instagram"
 fi
 
 # 4. Is the Edits automation server switched on? (informational: needs no password)
