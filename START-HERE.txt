@@ -149,10 +149,12 @@ For help at any time, type /reel-kit:help
 
 GETTING UPDATES
 ---------------
-To get the newest Reel Kit, paste this into Terminal, press Return,
-then start Claude again:
+To get the newest Reel Kit, paste each line into Terminal on its own and
+press Return after each. Then start Claude again.
 
 claude plugin marketplace update edits-reel-kit
+
+claude plugin update reel-kit@edits-reel-kit
 
 
 WHEN YOU ARE DONE

@@ -66,9 +66,11 @@ Your original clips are never changed or moved. The scripts only write under `wo
 
 ## Updating
 
+In Terminal, then restart Claude Code:
+
 ```
-/plugin marketplace update edits-reel-kit
-/reload-plugins
+claude plugin marketplace update edits-reel-kit
+claude plugin update reel-kit@edits-reel-kit
 ```
 
 The plugin has no version number, so installs follow the latest commit. After an Edits app update, run `/reel-kit:setup reconnect` so the kit looks at the Edits tools again.
